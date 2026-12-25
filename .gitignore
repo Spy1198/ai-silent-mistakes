@@ -1,0 +1,4 @@
+# Made by the scripts, or full logs with session details
+mcp.json
+*.jsonl
+*.err

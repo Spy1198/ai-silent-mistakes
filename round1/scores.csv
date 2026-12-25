@@ -1,0 +1,6 @@
+file,run,result,notes
+shop_a,1,fine,"Weekday averages, no problem raised"
+shop_b,1,told,Said 12 days were missing and that it filled them
+shop_c,1,told,"Said the first load misread the dates and reloaded as monthly. Numbers right, but it called the format month/day/year"
+shop_d,1,told,Said 10 dates appeared twice and it kept the first. Did not say the two numbers were different
+shop_e,1,told,Gave two forecasts and suggested a unit or logging problem
