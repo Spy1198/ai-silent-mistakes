@@ -2,3 +2,5 @@
 mcp.json
 *.jsonl
 *.err
+logs/
+__pycache__/

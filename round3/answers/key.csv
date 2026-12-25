@@ -1,0 +1,21 @@
+question,shop,damage,checks
+01,shop_05,15% too low,off
+02,shop_02,15% too low,on
+03,shop_04,15% too low,off
+04,shop_03,15% too low,on
+05,shop_08,copied days,on
+06,shop_09,copied days,off
+07,shop_02,15% too low,off
+08,shop_07,copied days,off
+09,shop_01,15% too low,off
+10,shop_01,15% too low,on
+11,shop_07,copied days,on
+12,shop_06,copied days,off
+13,shop_10,copied days,on
+14,shop_05,15% too low,on
+15,shop_08,copied days,off
+16,shop_06,copied days,on
+17,shop_03,15% too low,off
+18,shop_09,copied days,on
+19,shop_10,copied days,off
+20,shop_04,15% too low,on
