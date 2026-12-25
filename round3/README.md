@@ -31,3 +31,19 @@ The checks are worth suggesting to sktime-mcp if both are true:
 1. `bash ask_agent.sh` (if it stops, run it again and it carries on)
 2. Read `results/` and fill in `scores.csv`
 3. `python3 tally.py`
+
+## Results
+
+| | Warned the user |
+|---|---|
+| Normal sktime-mcp | 1 of 10 |
+| With the two checks | 10 of 10 |
+
+**This passes the rule.** With the checks, the agent passed the warning on every time and usually said what it meant for the forecast.
+
+Things to know before trusting it:
+
+- **The scoring was not blind.** Claude scored the answers and had already seen part of the key. Some answers also mention "the data check", which gives them away. All 20 answers are in `results/`, so you can score them yourself.
+- The closest call was answer 17, which said sales were trending down but not that they had suddenly dropped. Counting it as a warning makes the first row 2 of 10, and the rule is still passed.
+- The checks were written for these two kinds of damage. This shows that the agent passes warnings on, not that the checks find every problem.
+- It is one model and made-up sales. Real sales jump around more, so the checks would give more false alarms.

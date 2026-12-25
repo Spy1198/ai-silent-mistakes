@@ -19,16 +19,27 @@ The three answers on the clean file were about 2% off.
 
 Round 1 used easier damage, one try per file. The agent warned about all four damaged files.
 
-An idea to test next: the agent may mostly catch the problems its tools point out.
+That suggested a question: does the agent mostly catch the problems its tools point out?
+
+### Round 3: does a warning from the tool help?
+
+Yes, in this test. Ten new shops had the two kinds of damage the agent missed. Each was asked about twice, with normal sktime-mcp and with a version that adds two simple checks when a file is loaded.
+
+| | Warned the user |
+|---|---|
+| Normal sktime-mcp | 1 of 10 |
+| With the two checks | 10 of 10 |
+
+The scoring was not blind. [round3/README.md](round3/README.md) has the details and the limits.
 
 ## What this does not show
 
-- It is 12 answers from one model, so it is a hint and not a measurement.
+- It is a small number of answers from one model, so it is a hint and not a measurement.
 - A real shop's sales could drop by 15%. The answers count as silent because they did not mention the drop, not because they failed to guess the cause.
 - For the repeated dates, the agent told the user to check them, but its forecasts were still about 40% too low and it never said the two numbers disagreed. A stricter reading would count those as silent too.
 - Whether an answer warned the user is a judgement. Every answer is in `results/`, so you can check it.
 
-The scoring rule and the pass mark were written in [round2/README.md](round2/README.md) before round 2 was run.
+The rules and pass marks for rounds 2 and 3 were written before each round was run.
 
 ## Run it
 
@@ -36,9 +47,10 @@ You need [Claude Code](https://claude.com/claude-code), Python 3 and sktime-mcp.
 
 ```bash
 SERVER=/path/to/venv/bin/sktime-mcp bash round2/ask_agent.sh
+PYTHON=/path/to/venv/bin/python bash round3/ask_agent.sh
 ```
 
-The answers go into `round2/results/`. The scores are in `round2/scores.csv`.
+Each round keeps its answers in `results/` and its scores in `scores.csv`.
 
 ## Licence
 
