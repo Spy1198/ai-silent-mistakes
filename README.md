@@ -32,6 +32,10 @@ Yes, in this test. Ten new shops had the two kinds of damage the agent missed. E
 
 The scoring was not blind. [round3/README.md](round3/README.md) has the details and the limits.
 
+### Are the checks any good on real data?
+
+Only one of them. On 36 real series with no known damage, the check for copied days gave 0 false alarms. The check for sudden changes gave 35, so it is not usable as it is.
+
 ## What this does not show
 
 - It is a small number of answers from one model, so it is a hint and not a measurement.

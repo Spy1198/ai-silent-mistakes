@@ -47,3 +47,16 @@ Things to know before trusting it:
 - The closest call was answer 17, which said sales were trending down but not that they had suddenly dropped. Counting it as a warning makes the first row 2 of 10, and the rule is still passed.
 - The checks were written for these two kinds of damage. This shows that the agent passes warnings on, not that the checks find every problem.
 - It is one model and made-up sales. Real sales jump around more, so the checks would give more false alarms.
+
+## False alarms on real data
+
+Run after the results above. `false_alarms.py` runs both checks on 36 real series that have no known damage, 17 of them daily.
+
+| Check | False alarms |
+|---|---|
+| Copied days | 0 of 36 |
+| Sudden change | 35 of 36 |
+
+**The sudden change check is not usable as it is.** Real weather, prices and economic data change by more than 10% all the time. It only looked good because the made-up shops are so regular. A usable version would have to compare a change with how much the data normally moves.
+
+The copied days check looks worth suggesting. In this round, though, the shops with copied days also set off the sudden change check, so the agent saw two warnings and not one. Many of the 36 series also come from the same few files, so they are not 36 separate pieces of evidence.
